@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción al lenguaje HTML5 y CSS</title>
+    <style>
+        /* --- ESTILOS DE LA INTERFAZ DEL LABORATORIO --- */
+        /* Estos estilos definen cómo se ve la aplicación, no el contenido que el usuario edita */
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #222222; /* Fondo oscuro tipo editor de código */
+            color: #ffffff;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #6c7478;
+            margin-bottom: 5px;
+        }
+        
+
+        /* Contenedor principal: usa CSS Grid para dividir la pantalla en dos columnas */
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Mitad para editores, mitad para resultado */
+            gap: 20px;
+            height: 60vh; 
+            margin-bottom: 30px;
+        }
+
+        /* Sección izquierda: contiene los dos areas de texto (HTML y CSS) */
+        .code-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .output-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Estilo de las cajas de texto (Areas de texto) para que parezcan editores reales */
+        textarea {
+            width: 100%;
+            height: 100%;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            background-color: #2b2b36;
+            color: #f8f8f2;
+            border: 1px solid #4da8da;
+            border-radius: 8px;
+            resize: none; /* Evita que el usuario deforme la caja manualmente */
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        /* Efecto visual cuando el usuario hace clic en un editor */
+        textarea:focus {
+            border-color: #ffffff;
+        }
+
+        /* El iframe es la "ventana" donde se renderiza el código del usuario */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 2px dashed #ffffff;
+            border-radius: 8px;
+            background-color: #ffffff; /* Fondo blanco para que contraste con el diseño web */
+            box-sizing: border-box;
+        }
+
+        h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #ffffff;
+        }
+
+        /* --- SECCIÓN DE RETOS (CARDS INFERIORES) --- */
+        .instrucciones-fuera {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            background: #2b2b36;
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 4px solid #ffffff;
+        }
+
+        .instruccion-card {
+            background: #1e1e24;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ffffff;
+        }
+
+        .instruccion-card h4 {
+            margin-top: 0;
+            color: #00ffcc;
+            font-size: 15px;
+        }
+
+        /* Estilo para los fragmentos de código dentro de las instrucciones */
+        code {
+            background: #000;
+            color: #00ffcc;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado del Laboratorio -->
+    <div class="header">
+        <h1>Actividad Complementaria</h1>
+        <h4>Introducción al lenguaje (HTML5 y CSS)</h4>
+        <p>Modifica el código HTML5 y el CSS y observa el resultado a la derecha en tiempo real.</p>
+    </div>
+
+    <div class="editor-container">
+        <!-- PANEL DE EDICIÓN: Donde el usuario escribe -->
+        <div class="code-section">
+            <div style="flex: 1; display: flex; flex-direction: column;">
+                <h3>HTML5 - Estructura</h3>
+                <textarea id="html-code" spellcheck="false">
+<h1>¡Hola, Mundo Web!</h1>
+
+<div class="tarjeta">
+  <h2>¿Qué es HTML?</h2>
+  <p>Es el lenguaje de marcado que define la estructura de tu página.</p>
+
+  <h2>¿Qué es CSS?</h2>
+  <p> lenguaje de diseño utilizado para definir la presentación visual de documentos estructurados con HTML.</p>
+
+  <button class="btn-interactivo">Haz clic para interactuar</button>
+</div>
+                </textarea>
+            </div>
+
+            <div style="flex: 1; display: flex; flex-direction: column;">
+                <h3>CSS - Diseño y Estilos</h3>
+                <textarea id="css-code" spellcheck="false">
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f0f4f8;
+}
+
+h1 {
+    color: #102a43;
+    text-align: center;
+}
+
+.tarjeta {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.btn-interactivo {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+                </textarea>
+            </div>
+        </div>
+
+        <!-- PANEL DE RESULTADO: El espejo que muestra lo que se programa -->
+        <div class="output-section">
+            <h3>Resultados</h3>
+            <iframe id="output-frame"></iframe>
+        </div>
+    </div>
+
+    <!-- SECCIÓN DE ACTIVIDADES: Sugerencias para el estudiante -->
+      <h1>MINI DESAFIOS</h1>
+    <div class="instrucciones-fuera">
+        <div class="instruccion-card">
+            <h4> Primer Desafio: Colores Dinámicos</h4>
+            <p>En el cuadro de <b>CSS</b>, busca <code>background-color: #007bff;</code>. Cámbialo por <code>#FF1717</code> o <code>#F9E92F</code>.</p>
+        </div>
+
+        <div class="instruccion-card">
+            <h4>Segundo Desafio: Jugando con Tamaños</h4>
+            <p>Ve al bloque <b>CSS</b> de <code>h1</code> y añade la línea <code>font-size: 50px;</code>.</p>
+        </div>
+
+        <div class="instruccion-card">
+            <h4>Ultimo desafio: Cambia el Contenido</h4>
+            <p>En el cuadro de <b>HTML</b>, cambia el texto entre las etiquetas <code>&lt;h1&gt;</code> por tu propio nombre.</p>
+        </div>
+    </div>
+
+    <!-- LÓGICA DE PROGRAMACIÓN (JavaScript) -->
+    <script>
+        /**
+         * Esta función toma el texto de los dos textareas, 
+         * los combina en un solo bloque y los inyecta en el iframe.
+         */
+        function renderLiveOutput() {
+            // 1. Obtenemos el texto actual del editor HTML
+            const htmlContent = document.getElementById('html-code').value;
+            
+            // 2. Obtenemos el texto del editor CSS y lo envolvemos en etiquetas <style>
+            const cssContent = "<style>" + document.getElementById('css-code').value + "</style>";
+            
+            // 3. Seleccionamos el iframe
+            const iframe = document.getElementById('output-frame');
+            
+            // 4. Usamos 'srcdoc' para volcar todo el contenido (CSS + HTML) dentro del iframe
+            // Esto hace que el navegador interprete el texto como una página web real
+            iframe.srcdoc = cssContent + htmlContent;
+        }
+
+        // Agregamos "escuchadores" de eventos: cada vez que el usuario presione una tecla ('input')
+        // en cualquiera de los dos cuadros, la función se ejecuta automáticamente.
+        document.getElementById('html-code').addEventListener('input', renderLiveOutput);
+        document.getElementById('css-code').addEventListener('input', renderLiveOutput);
+
+        // Llamada inicial para que el resultado se muestre nada más cargar la página
+        renderLiveOutput();
+    </script>
+
+</body>
+</html>
